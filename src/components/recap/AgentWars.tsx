@@ -46,7 +46,7 @@ export function AgentWars() {
               className="mb-[40px] text-[32px] md:text-[46px]"
               style={{ fontFamily: 'Helvetica', fontWeight: 700, lineHeight: 1, color: '#000000' }}
             >
-              HUMANS DON'T CODE.
+              HUMANS DON&apos;T CODE.
             </h3>
 
             <div

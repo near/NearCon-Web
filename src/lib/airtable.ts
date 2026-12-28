@@ -18,6 +18,18 @@ export type Session = {
 
 type SpeakerMap = Record<string, AirtableSpeaker>
 
+type AirtableSessionRecord = {
+  id: string
+  fields: {
+    'Session Name'?: string
+    'Start Time Formatted for Calendar'?: string
+    '⚙️ Start Day'?: string
+    'Description'?: string
+    '⚙️ Confirmed Speakers'?: string[]
+    'Ready?'?: boolean
+  }
+}
+
 const ALLOWED_SESSIONS = new Set([
   'The Unified Commerce Layer for the Agentic Era',
   'Scaling Intelligence and Generalization',
@@ -84,17 +96,17 @@ export async function getSessions(): Promise<Session[]> {
     console.error('Airtable sessions API error:', sessionsRes.status)
     return []
   }
-  const data = await sessionsRes.json()
+  const data: { records: AirtableSessionRecord[] } = await sessionsRes.json()
 
   return data.records
-    .filter((record: any) => {
+    .filter((record) => {
       const sessionName: string = record.fields['Session Name'] ?? ''
       const speakers: string[] = record.fields['⚙️ Confirmed Speakers'] ?? []
       return record.fields['Ready?'] === true
         && speakers.length >= 1
         && ALLOWED_SESSIONS.has(sessionName)
     })
-    .map((record: any) => {
+    .map((record): Session => {
       const speakerIds: string[] = record.fields['⚙️ Confirmed Speakers'] ?? []
       const speakers = speakerIds
         .map((id) => speakersMap[id])

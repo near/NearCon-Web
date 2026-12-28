@@ -11,6 +11,8 @@ export function RecapHeroV4({ className, style }: { className?: string; style?: 
   const [width, setWidth] = useState(0)
 
   useEffect(() => {
+    // Se monta solo en cliente (usa window.innerWidth): evita mismatch de hidratación
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
     const onResize = () => setWidth(window.innerWidth)
     onResize()

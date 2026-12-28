@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { FrameCorners } from '../ui/FrameCorners'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -39,7 +39,7 @@ function generateDelays(): number[] {
 }
 
 function GlitchImage({ src }: { src: string }) {
-  const delays = useRef(generateDelays()).current
+  const [delays] = useState(generateDelays)
 
   return (
     <div className="absolute inset-0">
@@ -82,7 +82,9 @@ export function RecapIntro() {
   const [zoomed, setZoomed] = useState(false)
 
   useEffect(() => {
+    // Aleatorio solo en cliente tras hidratar: evita mismatch SSR/cliente
     const start = getRandomStart()
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIndex(start)
     setPrevIndex(start)
   }, [])
@@ -115,10 +117,10 @@ export function RecapIntro() {
       {/* Left — title and text */}
       <motion.div className="w-full md:w-[55%] text-[#000000] flex flex-col justify-center" variants={itemVariants}>
         <h2 className="font-helvetica text-[24px] md:text-[36px] font-bold mb-8 leading-tight text-balance">
-          NEARCON 2026 proved that the future isn't coming — it's already building.
+          NEARCON 2026 proved that the future isn&apos;t coming — it&apos;s already building.
         </h2>
         <p className="text-[16px] leading-[22px] md:text-[18px] md:leading-relaxed space-y-4 text-pretty" style={{ fontFamily: 'Poppins', fontWeight: 300 }}>
-          For two days in San Francisco's Fort Mason Center, NEARCON 2026 gathered the minds that will define the next decade of AI, privacy, and open infrastructure. Under the theme Private. Intelligent. Yours., the conversation shifted from speculation to execution.
+          For two days in San Francisco&apos;s Fort Mason Center, NEARCON 2026 gathered the minds that will define the next decade of AI, privacy, and open infrastructure. Under the theme Private. Intelligent. Yours., the conversation shifted from speculation to execution.
           <br />
           <br />
           Builders shipped. Agents competed. Ideas became prototypes. And the NEAR ecosystem showed exactly what it means to build technology that serves people — not platforms.
