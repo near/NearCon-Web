@@ -42,6 +42,8 @@ export function RecapWhatToExpect() {
   const [galleryImages, setGalleryImages] = useState<string[]>(galleryImagesOriginal)
 
   useEffect(() => {
+    // Orden aleatorio solo en cliente tras hidratar: evita mismatch SSR/cliente
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setGalleryImages(shuffleArray(galleryImagesOriginal))
   }, [])
 

@@ -64,6 +64,8 @@ export function RecapWhatToExpectV2() {
   const [photos, setPhotos] = useState<string[]>(allPhotos.slice(0, 6))
 
   useEffect(() => {
+    // Fotos aleatorias solo en cliente tras hidratar: evita mismatch SSR/cliente
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPhotos(getRandomPhotos())
   }, [])
 

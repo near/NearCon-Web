@@ -196,7 +196,7 @@ export function RecapCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          The story doesn't end here. The next chapter of open, intelligent, and private technology is already being written.
+          The story doesn&apos;t end here. The next chapter of open, intelligent, and private technology is already being written.
         </motion.p>
 
         <motion.div

@@ -68,7 +68,7 @@ export function InnovationSandbox() {
               style={{ fontFamily: 'Poppins', fontWeight: 300, color: '#000000' }}
             >
               <p>
-                Starting January 26th, teams worldwide entered the NEARCON 2026 Innovation Sandbox — a fully virtual sprint to build real working demos showcasing NEAR's technical capabilities.
+                Starting January 26th, teams worldwide entered the NEARCON 2026 Innovation Sandbox — a fully virtual sprint to build real working demos showcasing NEAR&apos;s technical capabilities.
               </p>
               <p>
                 After a global builder sprint, virtual judging, and winner selection, the Sandbox culminated at NEARCON itself — where finalist projects were showcased live in front of the entire ecosystem.
